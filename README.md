@@ -9,7 +9,7 @@ sinônimo que mantém o sentido da frase. Toque de novo para outro sinônimo.
 - Ao tocar numa palavra, o site chama **ao mesmo tempo** três IAs:
   - **Groq** (`llama-3.1-8b-instant`)
   - **NVIDIA** (`meta/llama-3.1-8b-instruct`, endpoint `integrate.api.nvidia.com`)
-  - **Cloudflare Workers AI** (`@cf/meta/llama-3.2-3b-instruct`, pelo binding `AI`)
+  - **Cloudflare Workers AI** (`@cf/google/gemma-4-26b-a4b-it`, pelo binding `AI`)
 - Quem responder primeiro com um sinônimo válido vence; provedor sem chave,
   lento (mais de 6 segundos) ou com erro é pulado sem travar a página.
 - Se todas as IAs falharem, entra o **banco local** de sinônimos em português

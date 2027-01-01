@@ -120,7 +120,7 @@ export function provedores(env, chaves, frase, palavra, excluir) {
     lista.push({
       nome: "cloudflare",
       chamar: async () => {
-        const r = await env.AI.run(env.CF_AI_MODEL || "@cf/meta/llama-3.2-3b-instruct", {
+        const r = await env.AI.run(env.CF_AI_MODEL || "@cf/google/gemma-4-26b-a4b-it", {
           messages: mensagens,
           temperature: 0.7,
           max_tokens: 60,
