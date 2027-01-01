@@ -10,7 +10,7 @@
 
 import { sinonimosDoBanco, normalizar } from "../../sinonimos.js";
 
-const TIMEOUT_MS = 6000;
+const TIMEOUT_MS = 12000;
 const MAX_FRASE = 280;
 const MAX_PALAVRA = 40;
 
@@ -120,12 +120,12 @@ export function provedores(env, chaves, frase, palavra, excluir) {
     lista.push({
       nome: "cloudflare",
       chamar: async () => {
-        const r = await env.AI.run(env.CF_AI_MODEL || "@cf/google/gemma-4-26b-a4b-it", {
+        const r = await env.AI.run(env.CF_AI_MODEL || "@cf/meta/llama-3.1-8b-instruct-fast", {
           messages: mensagens,
           temperature: 0.7,
           max_tokens: 60,
         });
-        return r?.response || r?.result?.response || "";
+        return r?.response || r?.result?.response || r?.choices?.[0]?.message?.content || "";
       },
     });
   }
