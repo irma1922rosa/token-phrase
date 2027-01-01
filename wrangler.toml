@@ -1,0 +1,10 @@
+# Configuração do projeto no Cloudflare Pages.
+# O binding AI liga o Workers AI (IA grátis da Cloudflare) ao site,
+# sem precisar de chave. Se o painel não aplicar este arquivo na
+# publicação pelo Git, crie o binding no painel (veja o README).
+name = "token-phrase"
+pages_build_output_dir = "."
+compatibility_date = "2026-12-31"
+
+[ai]
+binding = "AI"

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Phrase — toque numa palavra e troque por um sinônimo</title>
+<meta name="description" content="Escreva uma frase, toque numa palavra e ela muda para um sinônimo que mantém o sentido.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>🔤 Token Phrase</h1>
+  <p class="sub">Escreva uma frase e aperte <strong>Enter</strong>. Depois toque numa palavra:
+  ela muda para um sinônimo que mantém o sentido da frase. Toque de novo para outro sinônimo.</p>
+
+  <form id="form-frase">
+    <input id="entrada" type="text" maxlength="280" autocomplete="off"
+      placeholder="Ex.: O cachorro feliz correu pela rua bonita." aria-label="Sua frase">
+    <button type="submit">Montar frase</button>
+  </form>
+
+  <section id="area" hidden>
+    <div id="palavras" aria-live="polite"></div>
+    <p id="aviso" role="status"></p>
+    <div class="acoes">
+      <button id="copiar" type="button">📋 Copiar frase</button>
+      <button id="desfazer" type="button" disabled>↩️ Desfazer</button>
+      <button id="restaurar" type="button">↺ Frase original</button>
+    </div>
+    <p class="resultado-rotulo">Frase resultante</p>
+    <p id="resultado"></p>
+    <p id="fonte"></p>
+  </section>
+
+
+  <details id="config">
+    <summary>⚙️ Suas chaves de IA (opcional)</summary>
+    <p>Groq e NVIDIA usam a <strong>sua própria chave</strong>: cole abaixo e ela
+    fica guardada <strong>só neste navegador</strong> — o site não guarda nenhuma
+    chave. A chave é enviada com o pedido (conexão segura) só para fazer a
+    chamada na hora, e não fica salva no servidor. Sem chave, aquele provedor
+    é pulado e o site usa a IA da Cloudflare e o banco local.</p>
+    <label>Chave da Groq
+      <input id="chave-groq" type="password" autocomplete="off" spellcheck="false"
+        placeholder="Cole sua chave da Groq (opcional)">
+    </label>
+    <p class="dica">Chave grátis em
+      <a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys</a></p>
+    <label>Chave da NVIDIA
+      <input id="chave-nvidia" type="password" autocomplete="off" spellcheck="false"
+        placeholder="Cole sua chave da NVIDIA (opcional)">
+    </label>
+    <p class="dica">Chave grátis em
+      <a href="https://build.nvidia.com" target="_blank" rel="noopener">build.nvidia.com</a></p>
+    <p id="chaves-estado" role="status"></p>
+    <button id="apagar-chaves" type="button">🗑️ Apagar minhas chaves deste navegador</button>
+  </details>
+
+  <footer>
+    <p>Os sinônimos vêm de IAs (Groq e NVIDIA com a sua chave, e Cloudflare Workers AI)
+    chamadas ao mesmo tempo — quem responder primeiro vence — com um banco local
+    de sinônimos de reserva. O site não guarda nenhuma chave.</p>
+  </footer>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
